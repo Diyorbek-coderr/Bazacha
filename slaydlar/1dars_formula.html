@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; }
+  body {
+    background: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    color: #0B0B0F;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute; width: 1100px; height: 1100px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, rgba(37,99,235,0) 65%);
+    top: -520px; right: -380px;
+  }
+  .wrap { position: absolute; inset: 120px 140px; display: flex; flex-direction: column; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 22px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #6B7280;
+  }
+  .eyebrow .dot { width: 10px; height: 10px; border-radius: 50%; background: #2563EB; }
+  h1 {
+    margin-top: 36px;
+    font-family: 'Instrument Serif', serif; font-weight: 400;
+    font-size: 116px; line-height: 1.02; letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; color: #2563EB; }
+  .sub { margin-top: 28px; font-size: 30px; color: #6B7280; font-weight: 400; }
+  .cards { margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .card {
+    background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 28px;
+    padding: 36px 32px 38px; height: 330px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 12px 32px rgba(16,24,40,0.05);
+  }
+  .num { font-size: 20px; font-weight: 500; color: #9CA3AF; letter-spacing: 0.06em; }
+  .name { margin-top: 18px; font-family: 'Instrument Serif', serif; font-size: 54px; line-height: 1; }
+  .desc { margin-top: 16px; font-size: 22px; line-height: 1.4; color: #4B5563; }
+  .ex {
+    margin-top: auto; font-size: 19px; line-height: 1.35; color: #6B7280;
+    padding-top: 18px; border-top: 1px solid #F1F2F5;
+  }
+  .card.key { background: #2563EB; border-color: #2563EB; box-shadow: 0 20px 48px rgba(37,99,235,0.28); }
+  .card.key .num, .card.key .desc, .card.key .ex { color: rgba(255,255,255,0.82); }
+  .card.key .name { color: #FFFFFF; }
+  .card.key .ex { border-top-color: rgba(255,255,255,0.22); }
+  .badge {
+    align-self: flex-start; margin-top: -4px; margin-bottom: -6px;
+    font-size: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(255,255,255,0.18); color: #FFFFFF; padding: 8px 14px; border-radius: 999px;
+  }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 22px; font-weight: 500; color: #9CA3AF; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow"><span class="dot"></span>1-dars · AI va promptlar</div>
+      <div class="brand">AI Prime Club</div>
+    </div>
+    <h1>Yaxshi prompt <em>5 qismdan</em> iborat</h1>
+    <div class="sub">Har safar hammasini yozish shart emas, lekin kontekstni tashlab ketmang</div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <div class="name">Rol</div>
+        <div class="desc">AI kim bo'lib javob beradi</div>
+        <div class="ex">«Sen tajribali SMM mutaxassissan»</div>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <div class="name">Vazifa</div>
+        <div class="desc">Aniq nima qilishi kerak</div>
+        <div class="ex">«Instagram uchun post yoz»</div>
+      </div>
+      <div class="card key">
+        <div class="head"><div class="num">03</div><div class="badge">Eng muhimi</div></div>
+        <div class="name">Kontekst</div>
+        <div class="desc">Siz kimsiz, mahsulot nima, kimga</div>
+        <div class="ex">«Kofe do'konim bor, mijozlarim talabalar»</div>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <div class="name">Format</div>
+        <div class="desc">Javob qanday ko'rinishda</div>
+        <div class="ex">«5 qator, oxirida 5 ta xeshteg»</div>
+      </div>
+      <div class="card">
+        <div class="num">05</div>
+        <div class="name">Cheklov</div>
+        <div class="desc">Nima bo'lmasligi kerak</div>
+        <div class="ex">«"Eng zo'r" so'zini ishlatma»</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
