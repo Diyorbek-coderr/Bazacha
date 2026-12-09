@@ -7,99 +7,91 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1920px; height: 1080px; }
   body {
-    background: #FFFFFF;
-    font-family: 'Inter', sans-serif;
-    color: #0B0B0F;
-    -webkit-font-smoothing: antialiased;
-    position: relative;
-    overflow: hidden;
+    background: #FFFFFF; font-family: 'Inter', sans-serif; color: #0B0B0F;
+    -webkit-font-smoothing: antialiased; position: relative; overflow: hidden;
+  }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(15,23,42,0.07) 1.4px, transparent 1.4px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 62%, #000 30%, transparent 75%);
   }
   .glow {
-    position: absolute; width: 1100px; height: 1100px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, rgba(37,99,235,0) 65%);
-    top: -520px; right: -380px;
+    position: absolute; width: 1500px; height: 900px; left: 210px; top: 380px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(37,99,235,0.13) 0%, rgba(37,99,235,0) 62%);
+    filter: blur(10px);
   }
-  .wrap { position: absolute; inset: 120px 140px; display: flex; flex-direction: column; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 14px;
-    font-size: 22px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #6B7280;
+  .big5 {
+    position: absolute; right: 60px; top: 150px;
+    font-family: 'Instrument Serif', serif; font-style: italic; font-size: 560px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 2px rgba(37,99,235,0.10);
   }
-  .eyebrow .dot { width: 10px; height: 10px; border-radius: 50%; background: #2563EB; }
+  .top { position: absolute; left: 140px; right: 140px; top: 110px; display: flex; justify-content: space-between; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 21px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #6B7280; }
+  .eyebrow .dot { width: 9px; height: 9px; border-radius: 50%; background: #2563EB; box-shadow: 0 0 0 6px rgba(37,99,235,0.12); }
+  .brand { font-size: 21px; font-weight: 500; color: #9CA3AF; }
   h1 {
-    margin-top: 36px;
-    font-family: 'Instrument Serif', serif; font-weight: 400;
-    font-size: 116px; line-height: 1.02; letter-spacing: -0.02em;
+    position: absolute; left: 140px; top: 170px;
+    font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 128px; line-height: 1; letter-spacing: -0.025em;
   }
-  h1 em { font-style: italic; color: #2563EB; }
-  .sub { margin-top: 28px; font-size: 30px; color: #6B7280; font-weight: 400; }
-  .cards { margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  h1 em { font-style: italic; background: linear-gradient(90deg, #2563EB, #5B8CFF); -webkit-background-clip: text; color: transparent; padding-right: 8px; }
+
   .card {
-    background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 28px;
-    padding: 36px 32px 38px; height: 330px;
-    display: flex; flex-direction: column;
-    box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 12px 32px rgba(16,24,40,0.05);
+    position: absolute; left: 140px; right: 140px; top: 360px;
+    background: rgba(255,255,255,0.92); border: 1px solid #E8EBF1; border-radius: 40px;
+    padding: 44px 64px 34px;
+    box-shadow: 0 2px 4px rgba(16,24,40,0.04), 0 30px 80px -20px rgba(37,99,235,0.25), 0 0 0 10px rgba(255,255,255,0.6);
   }
-  .num { font-size: 20px; font-weight: 500; color: #9CA3AF; letter-spacing: 0.06em; }
-  .name { margin-top: 18px; font-family: 'Instrument Serif', serif; font-size: 54px; line-height: 1; }
-  .desc { margin-top: 16px; font-size: 22px; line-height: 1.4; color: #4B5563; }
-  .ex {
-    margin-top: auto; font-size: 19px; line-height: 1.35; color: #6B7280;
-    padding-top: 18px; border-top: 1px solid #F1F2F5;
+  .card-head { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 500; color: #9CA3AF; letter-spacing: 0.04em; margin-bottom: 26px; }
+  .card-head i { width: 12px; height: 12px; border-radius: 50%; background: #E5E7EB; display: inline-block; }
+  .prompt { display: grid; grid-template-columns: 210px 1fr; row-gap: 18px; align-items: center; font-size: 36px; line-height: 1.3; color: #111827; font-weight: 400; letter-spacing: -0.01em; }
+  .seg { justify-self: start; padding: 10px 18px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; justify-self: start;
+    font-size: 17px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 7px 13px 7px 8px; border-radius: 999px; line-height: 1;
   }
-  .card.key { background: #2563EB; border-color: #2563EB; box-shadow: 0 20px 48px rgba(37,99,235,0.28); }
-  .card.key .num, .card.key .desc, .card.key .ex { color: rgba(255,255,255,0.82); }
-  .card.key .name { color: #FFFFFF; }
-  .card.key .ex { border-top-color: rgba(255,255,255,0.22); }
-  .badge {
-    align-self: flex-start; margin-top: -4px; margin-bottom: -6px;
-    font-size: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    background: rgba(255,255,255,0.18); color: #FFFFFF; padding: 8px 14px; border-radius: 999px;
+  .tag b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 600; }
+  .s1 { background: rgba(37,99,235,0.07); } .t1 { background: #EEF3FF; color: #2563EB; } .t1 b { background: #2563EB; color: #fff; }
+  .s2 { background: rgba(37,99,235,0.07); } .t2 { background: #EEF3FF; color: #2563EB; } .t2 b { background: #2563EB; color: #fff; }
+  .s3 { background: #2563EB; color: #FFFFFF; box-shadow: 0 10px 28px -8px rgba(37,99,235,0.55); }
+  .t3 { background: #0B0B0F; color: #FFFFFF; } .t3 b { background: #5B8CFF; color: #fff; }
+  .s4 { background: rgba(37,99,235,0.07); } .t4 { background: #EEF3FF; color: #2563EB; } .t4 b { background: #2563EB; color: #fff; }
+  .s5 { background: rgba(37,99,235,0.07); } .t5 { background: #EEF3FF; color: #2563EB; } .t5 b { background: #2563EB; color: #fff; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 22px; border-top: 1px solid #F0F2F6; }
+  .hint { font-size: 22px; color: #6B7280; }
+  .hint strong { color: #0B0B0F; font-weight: 600; }
+  .send {
+    width: 64px; height: 64px; border-radius: 50%; background: #0B0B0F; display: grid; place-items: center;
+    box-shadow: 0 10px 24px -6px rgba(11,11,15,0.45);
   }
-  .head { display: flex; justify-content: space-between; align-items: center; }
-  .brand { font-size: 22px; font-weight: 500; color: #9CA3AF; }
 </style>
 </head>
 <body>
+  <div class="dots"></div>
   <div class="glow"></div>
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><span class="dot"></span>1-dars · AI va promptlar</div>
-      <div class="brand">AI Prime Club</div>
-    </div>
-    <h1>Yaxshi prompt <em>5 qismdan</em> iborat</h1>
-    <div class="sub">Har safar hammasini yozish shart emas, lekin kontekstni tashlab ketmang</div>
+  <div class="big5">5</div>
 
-    <div class="cards">
-      <div class="card">
-        <div class="num">01</div>
-        <div class="name">Rol</div>
-        <div class="desc">AI kim bo'lib javob beradi</div>
-        <div class="ex">«Sen tajribali SMM mutaxassissan»</div>
-      </div>
-      <div class="card">
-        <div class="num">02</div>
-        <div class="name">Vazifa</div>
-        <div class="desc">Aniq nima qilishi kerak</div>
-        <div class="ex">«Instagram uchun post yoz»</div>
-      </div>
-      <div class="card key">
-        <div class="head"><div class="num">03</div><div class="badge">Eng muhimi</div></div>
-        <div class="name">Kontekst</div>
-        <div class="desc">Siz kimsiz, mahsulot nima, kimga</div>
-        <div class="ex">«Kofe do'konim bor, mijozlarim talabalar»</div>
-      </div>
-      <div class="card">
-        <div class="num">04</div>
-        <div class="name">Format</div>
-        <div class="desc">Javob qanday ko'rinishda</div>
-        <div class="ex">«5 qator, oxirida 5 ta xeshteg»</div>
-      </div>
-      <div class="card">
-        <div class="num">05</div>
-        <div class="name">Cheklov</div>
-        <div class="desc">Nima bo'lmasligi kerak</div>
-        <div class="ex">«"Eng zo'r" so'zini ishlatma»</div>
+  <div class="top">
+    <div class="eyebrow"><span class="dot"></span>1-dars · AI va promptlar</div>
+    <div class="brand">AI Prime Club</div>
+  </div>
+
+  <h1>Yaxshi promptning <em>5 qismi</em></h1>
+
+  <div class="card">
+    <div class="card-head"><i></i><i></i><i></i><span style="margin-left:10px">Prompt</span></div>
+    <div class="prompt">
+      <span class="tag t1"><b>1</b>Rol</span><span class="seg s1">Sen tajribali SMM mutaxassissan.</span>
+      <span class="tag t2"><b>2</b>Vazifa</span><span class="seg s2">Instagram uchun post yoz.</span>
+      <span class="tag t3"><b>3</b>Kontekst</span><span class="seg s3">Kofe do'konim bor, yangi mahsulot bodomli latte, mijozlarim talabalar.</span>
+      <span class="tag t4"><b>4</b>Format</span><span class="seg s4">5 qator, oxirida 5 ta xeshteg.</span>
+      <span class="tag t5"><b>5</b>Cheklov</span><span class="seg s5">"Eng zo'r" so'zini ishlatma.</span>
+    </div>
+    <div class="card-foot">
+      <div class="hint"><strong>Kontekst eng muhimi</strong> · uni hech qachon tashlab ketmang</div>
+      <div class="send">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       </div>
     </div>
   </div>
