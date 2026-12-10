@@ -7,6 +7,8 @@ def s1(c, t):
     k = expo((t - 3.0) / .4)
     if k > 0: c.drawLine(110, 672, 110 + 650 * k, 672, P(0xFF4D4F, 255, stroke=10))
     gtext(c, "→", 120, 900, font('Bold', 120), t, 3.1, AC2)
+    logo(c, 'gpt', 860, 680 + 8 * math.sin(t * 1.3), 130, 0x8A8F9B, expo((t - 1.6) / .45) * (1 - .5 * expo((t - 3.0) / .4)), 4 * math.sin(t))
+    logo(c, 'claude', 860, 1060 + 8 * math.sin(t * 1.2 + 2), 170, CLAUDE, expo((t - 3.5) / .45), 6 * math.sin(t + 1), glow=26)
     gkin(c, "Claude", 116, 1120, font('Serif', 230), t, 3.40, AC, glow=True, stagger=.035, sc0=1.6)
     a = expo((t - 4.14) / .4); glass(c, 120, 1200, 420, 110, a, r=55)
     if a > .01: text(c, "o'tyapti", 330, 1275, font('SemiBold', 56), TX, 255 * a, 'c')

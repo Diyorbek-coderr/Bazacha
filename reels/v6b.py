@@ -1,5 +1,7 @@
 """6-video SOZLAMA, B stil: oq-firuza poster"""
 from post import *
+from logos import logo, appicon, CLAUDE, GPT
+import math
 TOTAL = 33.9
 def s1(c, t):
     word_in(c, "Ko'pchilik hozir", 120, 560, font('Light', 80), t, 0.12, INKt, rise=24)
@@ -11,6 +13,8 @@ def s1(c, t):
         c.drawLine(140, 790, 140, 790 + 150 * k, P(TL, 255, stroke=10))
         if k > .9:
             ar = skia.Path(); ar.moveTo(112, 930); ar.lineTo(140, 975); ar.lineTo(168, 930); ar.close(); c.drawPath(ar, P(TL))
+    appicon(c, 'gpt', 860, 668 + 8 * math.sin(t * 1.3), 150, expo((t - 1.6) / .45) * (1 - .55 * expo((t - 3.0) / .4)), 4 * math.sin(t))
+    appicon(c, 'claude', 860, 1078 + 8 * math.sin(t * 1.2 + 2), 170, expo((t - 3.5) / .45), 4 * math.sin(t + 1))
     kin(c, "Claude", 116, 1130, font('Black', 170), t, 3.40, TL, maxw=850, stagger=.035, sc0=1.6)
     plashka(c, "o'tyapti", 120, 1290, font('Black', 84), t, 4.14)
 def s2(c, t):

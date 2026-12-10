@@ -2,6 +2,7 @@
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dash import *
+from logos import logo, appicon, CLAUDE, GPT
 HERE = os.path.dirname(os.path.abspath(__file__))
 BK, AC, AC2, TX, MUT = 0x07080B, 0x4C8DFF, 0x8FB6FF, 0xF2F4F8, 0x7D828E
 GRN = 0x3DD68C
@@ -10,7 +11,7 @@ _yy, _xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
 def dbg(t):
     out = np.zeros((H // 4, W // 4, 3), np.float32) + np.array([7, 8, 11], np.float32)
     for cx, cy, r, col, sp in [(.2, .25, 220, (30, 70, 190), .23), (.85, .7, 260, (20, 50, 140), .17), (.5, 1.0, 300, (40, 30, 110), .11)]:
-        x = (cx + .08 * math.sin(t * sp * 2)) * W / 4; y = (cy + .05 * math.cos(t * sp * 3)) * H / 4
+        x = (cx + .18 * math.sin(t * sp * 4)) * W / 4; y = (cy + .12 * math.cos(t * sp * 5)) * H / 4
         g = np.exp(-((_xx - x) ** 2 + (_yy - y) ** 2) / (2 * (r / 4) ** 2))[..., None]
         out += g * np.array(col, np.float32) * .55
     return cv2.resize(np.clip(out, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR)
@@ -65,12 +66,17 @@ def cursor(c, t, keys, clicks=()):
     pt = skia.Path(); pt.moveTo(0, 0); pt.lineTo(0, 34); pt.lineTo(9, 26); pt.lineTo(15, 39); pt.lineTo(21, 36); pt.lineTo(15, 24); pt.lineTo(26, 24); pt.close()
     c.drawPath(pt, P(0, 140 * a, blur=6)); c.drawPath(pt, P(WHITE, 255 * a)); c.drawPath(pt, P(0, 255 * a, stroke=2)); c.restore()
 
+def dust(c, t):
+    for q in range(22):
+        px = (q * 137.7 + 30 * math.sin(t * .5 + q)) % W; py = H - ((t * (22 + q * 4) + q * 311) % (H + 200)) + 100
+        c.drawCircle(px, py, 2 + q % 3 * 1.5, P(AC2, 50 + q % 4 * 25, blur=1.5))
 def make_dark(SC, TOTAL):
     def frame(k, t):
         t0, fn = SC[k]; t1 = SC[k + 1][0] if k + 1 < len(SC) else TOTAL
         s = skia.Surface(W, H); c = s.getCanvas(); c.clear(skia.ColorTRANSPARENT)
         push = 1 + .035 * cl((t - t0) / max(.1, t1 - t0))
-        c.save(); c.translate(W / 2, H / 2 + 130); c.scale(.9 * push, .9 * push); c.translate(-W / 2, -H / 2); fn(c, t); c.restore()
+        dust(c, t)
+        c.save(); c.translate(W / 2 + 7 * math.sin(t * .9), H / 2 + 130 + 10 * math.sin(t * 1.2)); c.rotate(.5 * math.sin(t * .7)); c.scale(.9 * push, .9 * push); c.translate(-W / 2, -H / 2); fn(c, t); c.restore()
         return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
     def comp(bg, lay, sc=1.0, al=1.0, bl=0.0):
         if sc != 1: lay = cv2.warpAffine(lay, cv2.getRotationMatrix2D((W / 2, H / 2 + 130), 0, sc), (W, H))

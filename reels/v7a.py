@@ -1,3 +1,4 @@
+import math
 """7-video REELS, A stil: dashboard vidjetlar"""
 from dash import *
 TOTAL = 37.2
@@ -60,7 +61,7 @@ def s1(c, t):
     if a > 0:  # noutbuk
         c.save(); c.translate(180, 225); c.scale(s, s)
         rr(c, -130, -86, 260, 160, 14, P(INK, 255 * a)); rr(c, -116, -72, 232, 132, 8, P(0x2A2C33, 255 * a))
-        sparkle(c, 0, -6, 30, BLUE_L, 255 * a); rr(c, -160, 76, 320, 16, 8, P(0x5A5D66, 255 * a)); c.restore()
+        appicon(c, 'claude', 0, -6, 92, a); rr(c, -160, 76, 320, 16, 8, P(0x5A5D66, 255 * a)); c.restore()
         check(c, 300, 145, 26, expo((t - 10.47) / .3))
         word_in(c, "yuklab oling", 70, 360, font('SemiBold', 36), t, 10.47, BLUE, rise=14)
     a = expo((t - 10.9) / .4)

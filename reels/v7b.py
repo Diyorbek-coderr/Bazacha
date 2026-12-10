@@ -1,5 +1,7 @@
 """7-video REELS, B stil: oq-firuza poster"""
 from post import *
+from logos import logo, appicon, CLAUDE, GPT
+import math
 TOTAL = 37.2
 def phone(c, x, y, w, h, a, col):
     rr(c, x, y + 14, w, h, 30, P(0x0A1A18, 40 * a, blur=20)); rr(c, x, y, w, h, 30, P(INKt, 255 * a)); rr(c, x + 10, y + 10, w - 20, h - 20, 22, P(col, 255 * a))
@@ -35,7 +37,7 @@ def s4(c, t):
     step(c, t, 1, 8.06, "Ilova", 8.9, "kompyuterga", 9.38)
     a = popin(c, t, 9.8, 360, 1130)
     if a > 0:
-        card(c, 120, 960, 480, 330, a, INKt); sparkle(c, 360, 1110, 60, 0x34D6C0, 255 * a)
+        card(c, 120, 960, 480, 330, a, INKt); appicon(c, 'claude', 360, 1110 + 8 * math.sin(t * 1.3), 170, a, 3 * math.sin(t))
         rr(c, 90, 1290, 540, 24, 12, P(0x5A5D66, 255 * a)); text(c, "ilova", 360, 1240, font('SemiBold', 44), WHITE, 255 * a, 'c')
     c.restore(); tcheck(c, 600, 960, 34, expo((t - 10.47) / .3))
     a = expo((t - 10.9) / .4); card(c, 660, 1040, 300, 220, a)

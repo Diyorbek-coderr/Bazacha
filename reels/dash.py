@@ -1,7 +1,8 @@
 """umumiy: dashboard dunyosi + kamera + render"""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from v1r import *   # engine + body/pop/kin/fi/fit/sparkle/pulse_ring/lerp_col/BG_IMG
+from v1r import *
+from logos import logo, appicon, CLAUDE, GPT   # engine + body/pop/kin/fi/fit/sparkle/pulse_ring/lerp_col/BG_IMG
 RED = 0xE5484D
 IMG = '/tmp/claude-0/s/252544754133/scratchpad/work/img/'
 _IM = {}
@@ -61,12 +62,19 @@ def make(WG, ORDER, CAM, CONTENT, T_IN=None):
     def cam(t):
         v = keyframes(t, [(a, (b, c, d)) for a, b, c, d in CAM]); return v[0], v[1], v[2], 1.1 * math.sin(t * .42) - .4
     def draw(t):
-        s = skia.Surface(W, H); c = s.getCanvas(); c.drawImage(BG_IMG, 0, 0)
-        cx, cy, z, rot = cam(t)
+        s = skia.Surface(W, H); c = s.getCanvas(); cx, cy, z, rot = cam(t)
+        c.save(); c.translate(W / 2, H / 2); c.scale(1.12, 1.12); c.translate(-W / 2 + 40 * math.sin(t * .37) - (cx % 2000) * .02, -H / 2 + 50 * math.cos(t * .29) - (cy % 2000) * .02)
+        c.drawImage(BG_IMG, 0, 0); c.restore()
+        for bx, by, br, bc, sp in ((.25, .3, 520, 0xFFFFFF, .5), (.8, .65, 600, 0xC8D8FF, .37), (.4, .95, 480, 0xFFFFFF, .43)):
+            gx = W * (bx + .14 * math.sin(t * sp + bx * 9)); gy = H * (by + .08 * math.cos(t * sp * 1.3 + by * 7))
+            c.drawCircle(gx, gy, br, P(bc, 70, blur=br * .45))
+        gp = 96; ox = -(cx * .25) % gp; oy = -(cy * .25) % gp
+        for gx in range(-1, W // gp + 2):
+            for gy in range(-1, H // gp + 2): c.drawCircle(gx * gp + ox, gy * gp + oy, 2.4, P(0x9AA3B5, 60))
         c.save(); c.translate(SX0, SY0); c.rotate(rot); c.scale(z, z); c.translate(-cx, -cy)
         L, T = cx - (SX0 + 200) / z, cy - (SY0 + 300) / z; R, B = cx + (W - SX0 + 200) / z, cy + (H - SY0 + 300) / z
-        for k in ORDER:
-            x, y, w, h, dark = WG[k]
+        for ki, k in enumerate(ORDER):
+            x, y, w, h, dark = WG[k]; x += 5 * math.sin(t * .9 + ki * 2.1); y += 9 * math.sin(t * 1.15 + ki * 1.7)
             if x > R or x + w < L or y > B or y + h < T: continue
             sc, a = pop(t, T_IN[k])
             if a <= 0: continue

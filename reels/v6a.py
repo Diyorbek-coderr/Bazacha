@@ -1,3 +1,4 @@
+import math
 """6-video SOZLAMA, A stil: dashboard vidjetlar"""
 from dash import *
 TOTAL = 33.9
@@ -35,12 +36,7 @@ def wA(c, t):
         s, a = pop(t, t0)
         if a <= 0: continue
         c.save(); c.translate(x, 330); c.scale(s, s)
-        c.drawCircle(0, 0, 92, P(col, 255 * a))
-        if j == 1: sparkle(c, 0, 0, 46, WHITE, 255 * a)
-        else:
-            for k in range(6):
-                an = k * math.pi / 3; c.drawCircle(38 * math.cos(an), 38 * math.sin(an), 14, P(0x8A8D96, 255 * a, stroke=5))
-        c.restore()
+        c.restore(); appicon(c, 'claude' if j else 'gpt', x, 330 + 6 * math.sin(t * 1.4 + j * 2), 184 * s, a, 3 * math.sin(t * .9 + j), dark=True)
         text(c, nm, x, 480, font('SemiBold', 40), WHITE if j else 0xA3A6AF, 255 * a, 'c')
     # odamlar oqimi
     if t > 2.0:

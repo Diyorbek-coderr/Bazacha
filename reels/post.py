@@ -2,6 +2,7 @@
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dash import *
+import math
 HERE = os.path.dirname(os.path.abspath(__file__))
 BGc, TL, TLD, INKt, YEL, RING, GH = 0xFBFBFB, 0x12A594, 0x0C7D70, 0x121316, 0xFFE14D, 0xF0F1F3, 0xEEF0F2
 RED = 0xE5484D
@@ -49,10 +50,13 @@ def popin(c, t, t0, cx, cy):
 
 def decor(c, t, ghost, vword, k):
     c.clear(C(BGc))
-    cx, cy = W * .88, H * .80; rot = t * 6
-    for r in (230, 400, 570, 740): c.drawCircle(cx, cy, r, P(RING, 255, stroke=34))
+    cx, cy = W * .88 + 60 * math.sin(t * .35), H * .80 + 50 * math.cos(t * .28); rot = t * 6
+    for q, r in enumerate((230, 400, 570, 740)): c.drawCircle(cx, cy, r + 26 * math.sin(t * 1.1 - q * .7), P(RING, 255, stroke=34))
+    for q in range(14):
+        px = (q * 173.3 + 40 * math.sin(t * .6 + q)) % W; py = H - ((t * (28 + q * 5) + q * 263) % (H + 200)) + 100
+        c.drawCircle(px, py, 5 + q % 4 * 3, P(TL, 40 + q % 3 * 18))
     if ghost:
-        f = font('Black', 560); text(c, ghost, W + 60, H - 120, f, GH, 255, 'r', sx=fit(ghost, f, 1000))
+        f = font('Black', 560); text(c, ghost, W + 60 + 50 * math.sin(t * .5), H - 120 + 30 * math.cos(t * .4), f, GH, 255, 'r', sx=fit(ghost, f, 1000))
     if vword:
         c.save(); c.translate(120, H - 260); c.rotate(-90); f = font('Black', 190)
         text(c, vword, 0, 0, f, 0xF2F3F5, 255, sx=fit(vword, f, 1500)); c.restore()
@@ -75,7 +79,7 @@ def make_poster(SC, TOTAL):
         t0, fn, ghost, vword, _ = SC[k]; t1 = SC[k + 1][0] if k + 1 < len(SC) else TOTAL
         s = skia.Surface(W, H); c = s.getCanvas(); decor(c, t, ghost, vword, k)
         push = 1 + .03 * cl((t - t0) / max(.1, t1 - t0))
-        c.save(); c.translate(W / 2, H / 2 + OFFY); c.scale(SAFE * push, SAFE * push); c.translate(-W / 2, -H / 2)
+        c.save(); c.translate(W / 2 + 7 * math.sin(t * .9), H / 2 + OFFY + 10 * math.sin(t * 1.2)); c.rotate(.6 * math.sin(t * .7)); c.scale(SAFE * push, SAFE * push); c.translate(-W / 2, -H / 2)
         fn(c, t); c.restore(); return snap(s)
     def render(i):
         t = i / FPS; k = max(j for j, s in enumerate(SC) if s[0] <= t + 1e-6) if t >= SC[0][0] else 0

@@ -33,7 +33,7 @@ def step(c, t, n, tn, title, tt, sub=None, ts=0):
 def s4(c, t):
     step(c, t, 1, 8.06, "Ilova", 8.9, "kompyuterga", 9.38)
     a = expo((t - 9.8) / .45); window(c, 120, 880, 500, 380, a, "ilova")
-    if a > .01: sparkle(c, 370, 1080, 70, AC2, 255 * a)
+    if a > .01: logo(c, 'claude', 370, 1080 + 8 * math.sin(t * 1.3), 150, CLAUDE, a, 4 * math.sin(t), glow=24)
     dcheck(c, 600, 880, 32, expo((t - 10.47) / .3), GRN)
     a = expo((t - 10.9) / .4); window(c, 660, 1000, 300, 260, a, "")
     if a > .01:
